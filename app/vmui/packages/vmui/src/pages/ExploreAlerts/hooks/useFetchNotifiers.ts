@@ -4,9 +4,9 @@ import { useAppState } from "../../../state/common/StateContext";
 import { Notifier, ErrorTypes } from "../../../types";
 
 interface FetchNotifiersReturn {
-  notifiers: Notifier[],
-  isLoading: boolean,
-  error?: ErrorTypes | string,
+  notifiers: Notifier[];
+  isLoading: boolean;
+  error?: ErrorTypes | string;
 }
 
 export const useFetchNotifiers = (): FetchNotifiersReturn => {

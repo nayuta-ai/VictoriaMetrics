@@ -2,17 +2,19 @@ import { FC } from "preact/compat";
 import "./style.scss";
 import useDeviceDetect from "../../../hooks/useDeviceDetect";
 import useCopyToClipboard from "../../../hooks/useCopyToClipboard";
-import { AlertingRuleIcon, RecordingRuleIcon, LinkIcon } from "../../../components/Main/Icons";
+import {
+  AlertingRuleIcon,
+  RecordingRuleIcon,
+  LinkIcon,
+} from "../../../components/Main/Icons";
 import { Rule } from "../../../types";
 import Button from "../../../components/Main/Button/Button";
 
 interface RuleHeaderControlsProps {
-  rule: Rule
+  rule: Rule;
 }
 
-const RuleHeader: FC<RuleHeaderControlsProps> = ({
-  rule,
-}) => {
+const RuleHeader: FC<RuleHeaderControlsProps> = ({ rule }) => {
   const { isMobile } = useDeviceDetect();
   const copyToClipboard = useCopyToClipboard();
 
@@ -26,25 +28,21 @@ const RuleHeader: FC<RuleHeaderControlsProps> = ({
       className={`vm-explore-alerts-rule-header ${isMobile && "vm-explore-alerts-rule-header_mobile"}`}
       id={`rule-${rule.id}`}
     >
-      <div
-        className="vm-explore-alerts-rule-header__title"
-      >
+      <div className="vm-explore-alerts-rule-header__title">
         {rule.type === "alerting" ? (
-          <AlertingRuleIcon/>
+          <AlertingRuleIcon />
         ) : (
-          <RecordingRuleIcon/>
+          <RecordingRuleIcon />
         )}
         <div className="vm-explore-alerts-rule-header__name">{rule.name}</div>
       </div>
       <div className="circle-container">
         {rule.type === "alerting" && rule.alerts?.length && (
-          <div
-            className="circle firing"
-          >{rule.alerts.length}</div>
+          <div className="circle firing">{rule.alerts.length}</div>
         )}
         <Button
           variant="outlined"
-          startIcon={<LinkIcon/>}
+          startIcon={<LinkIcon />}
           onClick={handlerCopy}
         />
       </div>

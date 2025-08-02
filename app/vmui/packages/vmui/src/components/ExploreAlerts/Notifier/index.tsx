@@ -3,13 +3,10 @@ import "./style.scss";
 import { Target as APITarget } from "../../../types";
 
 interface NotifierProps {
-  targets: APITarget[]
+  targets: APITarget[];
 }
 
-const Notifier: FC<NotifierProps> = ({
-  targets,
-}) => {
-
+const Notifier: FC<NotifierProps> = ({ targets }) => {
   return (
     <div className="vm-explore-alerts-notifier">
       <table>
@@ -20,7 +17,7 @@ const Notifier: FC<NotifierProps> = ({
           </tr>
         </thead>
         <tbody>
-          {targets.map(target => (
+          {targets.map((target) => (
             <tr key={target.address}>
               <td className="vm-col-small">{target.address}</td>
               <td className="vm-badge-container">

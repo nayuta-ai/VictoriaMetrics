@@ -21,24 +21,28 @@ const AlertLayout: FC = () => {
   const setDocumentTitle = () => {
     const defaultTitle = "vmui for VMAlert";
     const routeTitle = routerOptions[router.rules]?.title;
-    document.title = routeTitle ? `${routeTitle} - ${defaultTitle}` : defaultTitle;
+    document.title = routeTitle
+      ? `${routeTitle} - ${defaultTitle}`
+      : defaultTitle;
   };
 
   useEffect(setDocumentTitle, [pathname]);
 
-  return <section className="vm-container">
-    <Header controlsComponent={ControlsAlertLayout}/>
-    <div
-      className={classNames({
-        "vm-container-body": true,
-        "vm-container-body_mobile": isMobile,
-        "vm-container-body_app": appModeEnable
-      })}
-    >
-      <Outlet/>
-    </div>
-    {!appModeEnable && <Footer links={footerLinksToAlert}/>}
-  </section>;
+  return (
+    <section className="vm-container">
+      <Header controlsComponent={ControlsAlertLayout} />
+      <div
+        className={classNames({
+          "vm-container-body": true,
+          "vm-container-body_mobile": isMobile,
+          "vm-container-body_app": appModeEnable,
+        })}
+      >
+        <Outlet />
+      </div>
+      {!appModeEnable && <Footer links={footerLinksToAlert} />}
+    </section>
+  );
 };
 
 export default AlertLayout;

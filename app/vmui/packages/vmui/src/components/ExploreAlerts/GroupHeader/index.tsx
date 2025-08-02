@@ -7,12 +7,10 @@ import { LinkIcon } from "../../../components/Main/Icons";
 import Button from "../../../components/Main/Button/Button";
 
 interface GroupHeaderControlsProps {
-  group: APIGroup,
+  group: APIGroup;
 }
 
-const GroupHeaderHeader: FC<GroupHeaderControlsProps> = ({
-  group,
-}) => {
+const GroupHeaderHeader: FC<GroupHeaderControlsProps> = ({ group }) => {
   const { isMobile } = useDeviceDetect();
   const copyToClipboard = useCopyToClipboard();
 
@@ -30,11 +28,13 @@ const GroupHeaderHeader: FC<GroupHeaderControlsProps> = ({
             <div
               key={name}
               className={`circle ${name.toLowerCase().replace(" ", "-")}`}
-            >{value}</div>
+            >
+              {value}
+            </div>
           ))}
           <Button
             variant="outlined"
-            startIcon={<LinkIcon/>}
+            startIcon={<LinkIcon />}
             onClick={handlerCopy}
           />
         </div>
@@ -53,11 +53,13 @@ const GroupHeaderHeader: FC<GroupHeaderControlsProps> = ({
           <div
             key={name}
             className={`circle ${name.toLowerCase().replace(" ", "-")}`}
-          >{value}</div>
+          >
+            {value}
+          </div>
         ))}
         <Button
           variant="outlined"
-          startIcon={<LinkIcon/>}
+          startIcon={<LinkIcon />}
           onClick={handlerCopy}
         />
       </div>

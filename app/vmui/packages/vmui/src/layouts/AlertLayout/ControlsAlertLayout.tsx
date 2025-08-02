@@ -4,7 +4,6 @@ import GlobalSettings from "../../components/Configurators/GlobalSettings/Global
 import { ControlsProps } from "../Header/HeaderControls/HeaderControls";
 
 const ControlsAlertLayout: FC<ControlsProps> = ({ isMobile }) => {
-
   return (
     <div
       className={classNames({
@@ -12,7 +11,7 @@ const ControlsAlertLayout: FC<ControlsProps> = ({ isMobile }) => {
         "vm-header-controls_mobile": isMobile,
       })}
     >
-      <GlobalSettings/>
+      <GlobalSettings />
     </div>
   );
 };

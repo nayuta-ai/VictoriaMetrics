@@ -49,19 +49,19 @@ const AppAlert: FC = () => {
                 <Route
                   path="/"
                   element={<ExploreRules
-                    ruleTypeFilter=""
+                    typeFilter=""
                   />}
                 />
                 <Route
                   path={router.rules}
                   element={<ExploreRules
-                    ruleTypeFilter=""
+                    typeFilter=""
                   />}
                 />
                 <Route
                   path={router.alerts}
                   element={<ExploreRules
-                    ruleTypeFilter="alert"
+                    typeFilter="alert"
                   />}
                 />
                 <Route

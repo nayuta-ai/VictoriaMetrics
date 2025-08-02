@@ -4,23 +4,28 @@ import { useAppState } from "../../../state/common/StateContext";
 import { ErrorTypes, Group } from "../../../types";
 
 interface FetchGroupsReturn {
-  groups: Group[],
-  isLoading: boolean,
-  error?: ErrorTypes | string,
+  groups: Group[];
+  isLoading: boolean;
+  error?: ErrorTypes | string;
 }
 
 interface FetchGroupsProps {
-  ruleTypeFilter: string,
+  typeFilter: string;
 }
 
-export const useFetchGroups = ({ ruleTypeFilter }: FetchGroupsProps): FetchGroupsReturn => {
+export const useFetchGroups = ({
+  typeFilter,
+}: FetchGroupsProps): FetchGroupsReturn => {
   const { serverUrl } = useAppState();
 
   const [groups, setGroups] = useState<Group[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<ErrorTypes | string>();
 
-  const fetchUrl = useMemo(() => getGroupsUrl(serverUrl, ruleTypeFilter), [serverUrl, ruleTypeFilter]);
+  const fetchUrl = useMemo(
+    () => getGroupsUrl(serverUrl, typeFilter),
+    [serverUrl, typeFilter],
+  );
 
   useEffect(() => {
     const fetchData = async () => {

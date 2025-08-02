@@ -60,7 +60,7 @@ func (rh *requestHandler) handler(w http.ResponseWriter, r *http.Request) bool {
 		fmt.Fprintf(w, "See docs at <a href='https://docs.victoriametrics.com/victoriametrics/vmalert/'>https://docs.victoriametrics.com/victoriametrics/vmalert/</a></br>")
 		fmt.Fprintf(w, "Useful endpoints:</br>")
 		httpserver.WriteAPIHelp(w, [][2]string{
-			{"vmalert", "Web UI"},
+			{"vmalert/#/", "Web UI"},
 			{"api/v1/notifiers", "list all static and discovered endpoints, where alerts are sent to"},
 			{"api/v1/rules", "list all loaded groups and rules"},
 			{"api/v1/alerts", "list all active alerts"},

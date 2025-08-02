@@ -5,7 +5,7 @@ import { Notifier } from "../../../types";
 import classNames from "classnames";
 
 interface NotifierHeaderControlsProps {
-  notifier: Notifier
+  notifier: Notifier;
 }
 
 const NotifierHeaderHeader: FC<NotifierHeaderControlsProps> = ({
@@ -17,10 +17,12 @@ const NotifierHeaderHeader: FC<NotifierHeaderControlsProps> = ({
     <div
       className={classNames({
         "vm-explore-alerts-notifier-header": true,
-        "vm-explore-alerts-notifier-header_mobile": isMobile
+        "vm-explore-alerts-notifier-header_mobile": isMobile,
       })}
     >
-      <div className="vm-explore-alerts-notifier-header__name">{notifier.kind}</div>
+      <div className="vm-explore-alerts-notifier-header__name">
+        {notifier.kind}
+      </div>
     </div>
   );
 };

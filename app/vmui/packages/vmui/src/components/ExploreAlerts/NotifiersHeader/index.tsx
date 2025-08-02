@@ -7,10 +7,10 @@ import classNames from "classnames";
 import useDeviceDetect from "../../../hooks/useDeviceDetect";
 
 interface NotifiersHeaderProps {
-  kinds: string[]
-  allKinds: string[]
-  onChangeKinds: (input: string) => void
-  onChangeSearch: (input: string) => void
+  kinds: string[];
+  allKinds: string[];
+  onChangeKinds: (input: string) => void;
+  onChangeSearch: (input: string) => void;
 }
 
 const NotifiersHeader: FC<NotifiersHeaderProps> = ({
@@ -47,7 +47,7 @@ const NotifiersHeader: FC<NotifiersHeaderProps> = ({
           <TextField
             label="Search"
             placeholder="Fitler by kind, address or labels"
-            startIcon={<SearchIcon/>}
+            startIcon={<SearchIcon />}
             onChange={onChangeSearch}
           />
         </div>
