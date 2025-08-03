@@ -121,30 +121,28 @@ const ExploreNotifiers: FC = () => {
         onChangeKinds={handleChangeKinds}
         onChangeSearch={handleChangeSearch}
       />
-
-      {isLoading && <Spinner />}
-      {error && <Alert variant="error">{error}</Alert>}
-      {!filteredNotifiers.length && (
-        <Alert variant="info">No notifiers found!</Alert>
-      )}
-      <div className="vm-explore-alerts-body">
-        {filteredNotifiers.map((notifier) => (
-          <div
-            key={notifier.kind}
-            className="vm-explore-alert-group vm-block vm-block_empty-padding"
-            id={`notifier-${notifier.kind}`}
-          >
-            <Accordion
-              defaultExpanded={expandNotifiers.has(notifier.kind)}
-              key={`notifier-${notifier.kind}`}
-              onChange={handleNotifiersChangeExpand(notifier.kind)}
-              title={<NotifierHeader notifier={notifier} />}
+      {(isLoading && <Spinner />) || (error && <Alert variant="error">{error}</Alert>) || (
+        !filteredNotifiers.length && <Alert variant="info">No notifiers found!</Alert>
+      ) || (
+        <div className="vm-explore-alerts-body">
+          {filteredNotifiers.map((notifier) => (
+            <div
+              key={notifier.kind}
+              className="vm-explore-alert-group vm-block vm-block_empty-padding"
+              id={`notifier-${notifier.kind}`}
             >
-              <Notifier targets={notifier.targets} />
-            </Accordion>
-          </div>
-        ))}
-      </div>
+              <Accordion
+                defaultExpanded={expandNotifiers.has(notifier.kind)}
+                key={`notifier-${notifier.kind}`}
+                onChange={handleNotifiersChangeExpand(notifier.kind)}
+                title={<NotifierHeader notifier={notifier} />}
+              >
+                <Notifier targets={notifier.targets} />
+              </Accordion>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

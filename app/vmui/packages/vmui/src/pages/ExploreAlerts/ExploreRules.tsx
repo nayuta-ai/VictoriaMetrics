@@ -226,38 +226,38 @@ const ExploreRules: FC<ExploreRulesProps> = ({ typeFilter }) => {
           onChangeStates={handleChangeStates}
           onChangeSearch={handleChangeSearch}
         />
-
-        {isLoading && <Spinner />}
-        {error && <Alert variant="error">{error}</Alert>}
-        {!filteredGroups.length && <Alert variant="info">{noRuleFound}</Alert>}
-        <div className="vm-explore-alerts-body">
-          {filteredGroups.map((group) => (
-            <div
-              key={group.id}
-              className="vm-explore-alert-group vm-block vm-block_empty-padding"
-            >
-              <Accordion
-                defaultExpanded={expandGroups.has(group.id)}
-                key={`group-${group.id}`}
-                id={`group-${group.id}`}
-                onChange={handleGroupChangeExpand(group.id)}
-                title={<GroupHeader group={group} />}
+        {(isLoading && <Spinner />) || (error && <Alert variant="error">{error}</Alert>) || (
+          !filteredGroups.length && <Alert variant="info">{noRuleFound}</Alert>
+        ) || (
+          <div className="vm-explore-alerts-body">
+            {filteredGroups.map((group) => (
+              <div
+                key={group.id}
+                className="vm-explore-alert-group vm-block vm-block_empty-padding"
               >
-                <div className="vm-explore-alerts-rules">
-                  {group.rules.map((rule) => (
-                    <Rule
-                      key={`rule-${rule.id}`}
-                      rule={rule}
-                      expandRules={expandRules}
-                      onRulesChange={handleRuleChangeExpand(rule.id)}
-                      state={getState(rule)}
-                    />
-                  ))}
-                </div>
-              </Accordion>
-            </div>
-          ))}
-        </div>
+                <Accordion
+                  defaultExpanded={expandGroups.has(group.id)}
+                  key={`group-${group.id}`}
+                  id={`group-${group.id}`}
+                  onChange={handleGroupChangeExpand(group.id)}
+                  title={<GroupHeader group={group} />}
+                >
+                  <div className="vm-explore-alerts-rules">
+                    {group.rules.map((rule) => (
+                      <Rule
+                        key={`rule-${rule.id}`}
+                        rule={rule}
+                        expandRules={expandRules}
+                        onRulesChange={handleRuleChangeExpand(rule.id)}
+                        state={getState(rule)}
+                      />
+                    ))}
+                  </div>
+                </Accordion>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
