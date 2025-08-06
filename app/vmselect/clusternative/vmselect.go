@@ -27,6 +27,9 @@ var (
 
 	disableRPCCompression = flag.Bool("clusternative.disableCompression", false, "Whether to disable compression of the data sent to vmselect via -clusternativeListenAddr. "+
 		"This reduces CPU usage at the cost of higher network bandwidth usage")
+	useProxyProtocol = flag.Bool("clusternative.useProxyProtocol", false, "Whether to use proxy protocol for connections accepted at the given -clusternativeListenAddr. "+
+		"See https://www.haproxy.org/download/1.8/doc/proxy-protocol.txt . "+
+		"With enabled proxy protocol clusternative server cannot serve regular /metrics endpoint. Use -pushmetrics.url for metrics pushing")
 )
 
 // NewVMSelectServer starts new server at the given addr, which serves vmselect requests from netstorage.
@@ -41,7 +44,7 @@ func NewVMSelectServer(addr string) (*vmselectapi.Server, error) {
 		MaxQueueDuration:              *maxQueueDuration,
 		MaxQueueDurationFlagName:      "clusternative.maxQueueDuration",
 	}
-	return vmselectapi.NewServer(addr, api, limits, *disableRPCCompression)
+	return vmselectapi.NewServer(addr, api, limits, *disableRPCCompression, *useProxyProtocol)
 }
 
 // vmstorageAPI impelements vmselectapi.API

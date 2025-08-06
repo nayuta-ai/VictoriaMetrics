@@ -100,8 +100,8 @@ type Limits struct {
 // NewServer starts new Server at the given addr, which serves the given api with the given limits.
 //
 // If disableResponseCompression is set to true, then the returned server doesn't compress responses.
-func NewServer(addr string, api API, limits Limits, disableResponseCompression bool) (*Server, error) {
-	ln, err := netutil.NewTCPListener("vmselect", addr, false, nil)
+func NewServer(addr string, api API, limits Limits, disableResponseCompression bool, useProxyProtocol bool) (*Server, error) {
+	ln, err := netutil.NewTCPListener("vmselect", addr, useProxyProtocol, nil)
 	if err != nil {
 		return nil, fmt.Errorf("unable to listen vmselectAddr %s: %w", addr, err)
 	}
